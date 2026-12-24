@@ -1,95 +1,111 @@
-import { useState } from "react";
-import Robot from "../components/Robot.jsx";
-import Matrix from "../components/Matrix.jsx";
-import { Answer, testsIn } from "../components/ui.jsx";
+import { useMemo, useState } from "react";
+import Icon from "../components/Icon.jsx";
+import { testsIn } from "../components/ui.jsx";
+import { category } from "../lib/categories.js";
 import { help } from "../lib/explain.js";
 import { useChecks } from "../lib/useCheck.js";
+import { VERSIONS } from "../lib/versions.js";
 
-const RULE = `{
-  "type": "object",
-  "properties": {
-    "name": { "type": "string" }
-  },
-  "required": ["name"]
-}`;
-const RULES = [JSON.parse(RULE)];
-const TRY = [["Has a name", '{ "name": "Ada" }'], ["No name", "{ }"], ["Name is a number", '{ "name": 42 }']];
-const FIRST = ["required", "type", "minimum", "minLength", "enum", "properties"];
+const RULES = [{ type: "object", properties: { name: { type: "string" } }, required: ["name"] }];
 
-const icon = (d) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
-const CARDS = [
-  ["start", "Learn", "New to JSON Schema? See how one rule checks a school form.", "Start here", icon("M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14")],
-  ["explore", "Explore", "Search a rule, read its tests and try your own data.", "Browse tests", icon("M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21")],
-  ["build", "Write", "Fill in a form and get a test that has already been checked.", "Build a test", icon("M4 20l1-5L16 4l4 4L9 19zM13 7l4 4")],
-  ["review", "Review", "Paste a test from a pull request and see what needs fixing.", "Open review desk", icon("M6 4h12v17H6zM9 2h6v4H9zM9 13l2 2 4-4")],
+// The schema above, split up so keys and text can have their own colours.
+const LINES = [
+  ["{"],
+  ["  ", <i>"type"</i>, ": ", <b>"object"</b>, ","],
+  ["  ", <i>"properties"</i>, ": {"],
+  ["    ", <i>"name"</i>, ": { ", <i>"type"</i>, ": ", <b>"string"</b>, " }"],
+  ["  },"],
+  ["  ", <i>"required"</i>, ": [", <b>"name"</b>, "]"],
+  ["}"],
 ];
 
-function LiveExample() {
-  const [chosen, setChosen] = useState(0);
-  const [valid] = useChecks(RULES, TRY[chosen][1]) ?? [];
+const CARDS = [
+  ["explore", "compass", "Explore", "Browse tests by schema keyword and see what passes or fails.", "Browse tests"],
+  ["start", "book", "Learn", "Start with one rule and see how it checks a piece of data.", "Learn basics"],
+  ["build", "pencil", "Write", "Add a schema and example data, then run your own test.", "Open editor"],
+  ["review", "clipboard", "Review", "Compare expected and actual results before you contribute.", "Review results"],
+];
+
+const FIRST = {
+  required: "Make sure an object has specific properties.",
+  type: "Check that a value is a string, number, object, or another type.",
+  minLength: "Check that a string contains at least a set number of characters.",
+};
+
+function Example() {
+  const [text, setText] = useState('{ "name": "Ada" }');
+  const answers = useChecks(RULES, text);
+  const state = !answers ? "Not JSON yet" : answers[0] === false ? "Invalid data" : "Valid data";
+  const good = state === "Valid data";
   return (
     <div className="example">
-      <p>The rule</p>
-      <pre>{RULE}</pre>
+      <div className="bar-top"><span><em>{"{ }"}</em> schema.json</span><small>EXAMPLE</small></div>
+      <ol>{LINES.map((parts, i) => <li key={i}><code>{parts.map((p, n) => <span key={n}>{p}</span>)}</code></li>)}</ol>
       <div className="data">
-        <div className="chips" role="group" aria-label="Choose some data">
-          {TRY.map(([label], i) => <button key={label} aria-pressed={i === chosen} onClick={() => setChosen(i)}>{label}</button>)}
-        </div>
-        <p aria-live="polite"><code>{TRY[chosen][1]}</code>{valid !== undefined && <Answer valid={valid} />}</p>
+        <input id="example-data" aria-label="Data to check. Change it to see the result." value={text} onChange={(e) => setText(e.target.value)} spellCheck="false" autoComplete="off" />
+        <span className={good ? "pill" : "pill bad"} aria-live="polite"><Icon name={good ? "check" : "cross"} size={14} />{state}</span>
       </div>
     </div>
   );
 }
 
-export default function Home({ data, gaps }) {
-  const total = data.topics.reduce((n, t) => n + testsIn(t, 0), 0);
+function Browse({ topics }) {
+  const [query, setQuery] = useState("");
+  const [version, setVersion] = useState(2020);
+  const rows = useMemo(() => {
+    const words = query.trim().toLowerCase();
+    const inVersion = topics.filter((t) => testsIn(t, version));
+    if (!words) return Object.keys(FIRST).map((name) => inVersion.find((t) => t.id === name)).filter(Boolean);
+    return inVersion.filter((t) => `${t.topic} ${help(t.topic)?.[0] ?? ""} ${category(t)}`.toLowerCase().includes(words)).slice(0, 8);
+  }, [topics, query, version]);
+
   return (
-    <>
-      <section className="band hero">
+    <div className="browse">
+      <div className="browse-tools">
+        <label className="find"><Icon name="search" /><input id="home-search" type="search" aria-label="Search by keyword" placeholder="Search by keyword..." value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+        <label className="pick"><select id="home-version" aria-label="JSON Schema version" value={version} onChange={(e) => setVersion(Number(e.target.value))}>{VERSIONS.map((v) => <option key={v.id} value={v.id}>{v.label.startsWith("20") ? `Draft ${v.label}` : v.label}</option>)}</select><Icon name="down" /></label>
+      </div>
+      <div className="browse-head" aria-hidden="true"><span>KEYWORD</span><span>WHAT IT TESTS</span><span>CATEGORY</span></div>
+      {rows.map((t) => (
+        <a key={t.id} href={`#keyword-${t.id}`}>
+          <code>{t.topic}</code><span>{FIRST[t.id] ?? help(t.topic)?.[0] ?? `${testsIn(t, version)} tests`}</span><span><small>{category(t)}</small></span><Icon name="right" size={18} />
+        </a>
+      ))}
+      {!rows.length && <p>Nothing matches. Try a shorter word or another version.</p>}
+    </div>
+  );
+}
+
+export default function Home({ data }) {
+  return (
+    <div className="home">
+      <section className="hero">
         <div>
-          <h1>Understand and improve JSON Schema tests</h1>
-          <p className="lead">JSON Schema sets rules for data. Its {total.toLocaleString("en")} official tests make sure the programs that check those rules get the right answer. Learn how they work, then help find the missing ones.</p>
-          <div className="actions"><a className="button main" href="#start">Start here</a><a className="button" href="#gaps">Find a missing test</a></div>
+          <p className="badge"><Icon name="compass" />THE JSON SCHEMA TEST SUITE</p>
+          <h1>Explore and test <span>JSON Schema.</span></h1>
+          <p className="intro">JSON Schema sets rules for data. Learn how those rules work, explore real examples, and write or review tests of your own.</p>
+          <div className="buttons"><a className="button main" href="#explore">Explore tests<Icon name="arrow" /></a><a className="button" href="#start">Learn basics<Icon name="book" /></a></div>
         </div>
-        <LiveExample />
+        <Example />
       </section>
 
-      <section className="band">
+      <section>
+        <p className="eyebrow">01 / GET STARTED</p>
         <h2>What would you like to do?</h2>
+        <p className="sub">Choose a starting point. No prior schema knowledge needed.</p>
         <ul className="cards">
-          {CARDS.map(([page, title, text, action, picture]) => (
-            <li key={page}><a href={`#${page}`}>{picture}<h3>{title}</h3><p>{text}</p><span>{action}</span></a></li>
+          {CARDS.map(([page, icon, title, text, action]) => (
+            <li key={page}><a href={`#${page}`}><span className={`tile ${icon}`}><Icon name={icon} size={18} /></span><h3>{title}</h3><p>{text}</p><strong>{action}<Icon name="arrow" size={14} /></strong></a></li>
           ))}
         </ul>
-        <div className="invite">
-          <Robot />
-          <div><h3>Can you catch a bug?</h3><p>Six validators each hide one mistake. Send Scout with the right data to catch them.</p></div>
-          <div className="actions"><a className="button main" href="#hunt">Play Bug Hunt</a><a className="button" href="#quiz">Take the quiz</a></div>
-        </div>
       </section>
 
-      <section className="band">
-        <div className="headline">
-          <h2>Where tests may be missing</h2>
-          <p>Each column is a rule and each row is a kind of data. Darker squares have more tests. <mark>Yellow</mark> means that rule is never tested directly with that kind of data.</p>
-        </div>
-        <Matrix topics={data.topics.filter((t) => t.types)} />
-        <dl className="figures">
-          <div><dt>tests in the suite</dt><dd>{total.toLocaleString("en")}</dd></div>
-          <div><dt>topics</dt><dd>{data.topics.length}</dd></div>
-          <div><dt><a href="#gaps">possible gaps to check</a></dt><dd>{gaps.length}</dd></div>
-        </dl>
+      <section>
+        <p className="eyebrow">02 / EXPLORE THE SUITE</p>
+        <div className="title-row"><h2>Browse schema tests</h2><a href="#explore">View all tests<Icon name="arrow" /></a></div>
+        <p className="sub">Start with a keyword. Each test shows which values should pass or fail.</p>
+        <Browse topics={data.topics} />
       </section>
-
-      <section className="band">
-        <h2>Good rules to read first</h2>
-        <ul className="rows">
-          {FIRST.map((name) => data.topics.find((t) => t.id === name)).filter(Boolean).map((t) => (
-            <li key={t.id}><a href={`#keyword-${t.id}`}><strong>{t.topic}</strong><span className="grow">{help(t.topic)?.[0]}</span><span className="num">{testsIn(t, 0)} tests</span></a></li>
-          ))}
-        </ul>
-        <a className="button" href="#explore">See all {data.topics.length} topics</a>
-      </section>
-    </>
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSaved } from "./lib/store.js";
 import { REPO } from "./lib/issues.js";
+import Icon from "./components/Icon.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import Home from "./pages/Home.jsx";
 import Start from "./pages/Start.jsx";
@@ -61,7 +62,7 @@ export default function App() {
   return (
     <>
       <header className="top">
-        <a className="brand" href="#home">Suite Scout</a>
+        <a className="brand" href="#home"><Icon name="compass" size={20} />Suite Scout</a>
         <nav aria-label="Main">
           {PAGES.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
         </nav>
@@ -78,8 +79,10 @@ export default function App() {
           : route === "quiz" ? <Quiz {...shared} />
           : <Home {...shared} />}
       </main>
-      <footer className="band foot">
-        <p>Test data from the <a href={REPO}>JSON Schema Test Suite</a> (MIT), copy {data.meta.commit}, read on {data.meta.built}. This is an independent project, not an official JSON Schema site.</p>
+      <footer className="foot">
+        <p><Icon name="compass" /><strong>Suite Scout</strong> · A workspace for JSON Schema tests</p>
+        <p><a href="https://json-schema.org/docs">JSON Schema docs<Icon name="external" size={13} /></a><a href={REPO}>GitHub<Icon name="external" size={13} /></a></p>
+        <small>An independent project, not an official JSON Schema site. Test data: JSON Schema Test Suite (MIT), copy {data.meta.commit}, {data.meta.built}.</small>
       </footer>
     </>
   );

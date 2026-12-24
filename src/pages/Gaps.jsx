@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Matrix from "../components/Matrix.jsx";
 import { issuesFor, REPO } from "../lib/issues.js";
 import { draftFrom, VersionFilter } from "../components/ui.jsx";
 
@@ -23,6 +24,10 @@ export default function Gaps({ data, gaps, version, setVersion, startDraft }) {
     <section className="band">
       <h1>Where you can help</h1>
       <p className="lead">These come from simple automatic checks. Some are missing tests and some are that way on purpose, so read the case and search the issues before you write anything.</p>
+      <h2>Coverage by kind of data</h2>
+      <p>Each column is a rule. Darker squares have more tests. <mark>Yellow</mark> means that rule is never tested directly with that kind of data.</p>
+      <Matrix topics={data.topics.filter((t) => t.types)} />
+      <h2 className="spaced">{inVersion.length} possible gaps</h2>
       <div className="kinds">
         {order.map((id) => (
           <button key={id} aria-pressed={kind === id} onClick={() => setKind(kind === id ? "" : id)}>

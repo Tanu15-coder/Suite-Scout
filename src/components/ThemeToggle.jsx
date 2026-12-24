@@ -1,12 +1,10 @@
 import { useState } from "react";
 
 const root = document.documentElement;
-const systemTheme = () => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-// Follows the computer's setting until someone presses the button.
-// index.html applies the saved choice before the page is drawn.
+// The site starts in light mode. index.html applies the saved choice before the page is drawn.
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(() => root.dataset.theme || systemTheme());
+  const [theme, setTheme] = useState(() => root.dataset.theme || "light");
   const next = theme === "dark" ? "light" : "dark";
 
   const change = () => {
