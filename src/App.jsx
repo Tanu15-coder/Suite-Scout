@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSaved } from "./lib/store.js";
 import { REPO } from "./lib/issues.js";
+import Home from "./pages/Home.jsx";
+import Start from "./pages/Start.jsx";
 import Explore from "./pages/Explore.jsx";
 import Keyword from "./pages/Keyword.jsx";
 import Gaps from "./pages/Gaps.jsx";
@@ -8,10 +10,10 @@ import Build from "./pages/Build.jsx";
 import Review from "./pages/Review.jsx";
 import Quiz from "./pages/Quiz.jsx";
 
-const PAGES = [["explore", "Explore"], ["gaps", "Gaps"], ["build", "Build a test"], ["review", "Review"], ["quiz", "Quiz"]];
+const PAGES = [["start", "Start here"], ["explore", "Explore"], ["gaps", "Gaps"], ["build", "Build a test"], ["review", "Review"], ["quiz", "Quiz"]];
 
 function useRoute() {
-  const read = () => location.hash.slice(1) || "explore";
+  const read = () => location.hash.slice(1) || "home";
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const onChange = () => { setRoute(read()); window.scrollTo(0, 0); };
@@ -40,7 +42,7 @@ export default function App() {
       .catch((e) => setError(e.message));
   }, []);
 
-  // One flat list of gaps, used by the Explore and Gaps pages.
+  // One flat list of gaps, used by the Home, Explore and Gaps pages.
   const gaps = useMemo(() => (data?.topics ?? []).flatMap((topic) => [
     ...topic.gaps.map((gap) => ({ ...gap, topic, item: null })),
     ...topic.cases.flatMap((item) => item.gaps.map((gap) => ({ ...gap, topic, item }))),
@@ -57,18 +59,20 @@ export default function App() {
   return (
     <>
       <header className="top">
-        <a className="brand" href="#explore">Suite Scout</a>
+        <a className="brand" href="#home">Suite Scout</a>
         <nav aria-label="Main">
           {PAGES.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
         </nav>
       </header>
       <main>
         {topic ? <Keyword key={topic.id} topic={topic} {...shared} />
+          : route === "start" ? <Start />
+          : route === "explore" ? <Explore {...shared} />
           : route === "gaps" ? <Gaps {...shared} />
           : route === "build" ? <Build {...shared} draft={draft} setDraft={setDraft} />
           : route === "review" ? <Review {...shared} />
           : route === "quiz" ? <Quiz {...shared} />
-          : <Explore {...shared} />}
+          : <Home {...shared} />}
       </main>
       <footer className="band foot">
         <p>Test data from the <a href={REPO}>JSON Schema Test Suite</a> (MIT), copy {data.meta.commit}, read on {data.meta.built}. This is an independent project, not an official JSON Schema site.</p>

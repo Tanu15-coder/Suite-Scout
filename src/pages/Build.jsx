@@ -61,7 +61,7 @@ export default function Build({ data, draft: saved, setDraft }) {
   return (
     <section className="band">
       <h1>Build a test case</h1>
-      <p className="lead">Fill in the form. The checks on the right run as you type, so a reviewer gets a case that already works.</p>
+      <p className="lead">Fill in the form. The checks run as you type, so a reviewer gets a case that already works.</p>
       <div className="split wide">
         <form onSubmit={(e) => e.preventDefault()}>
           <label>File<select id="file" value={draft.file} onChange={set("file")}>{data.topics.map((t) => <option key={t.file}>{t.file}</option>)}</select></label>

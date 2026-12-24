@@ -11,7 +11,9 @@ This is an independent project, not an official JSON Schema site.
 
 | Page | Use it to |
 |---|---|
-| Explore | See coverage by keyword and data type, search, and filter by version |
+| Home | See what the site does and where tests may be missing |
+| Start here | Learn rules, data, results and bugs with a school form |
+| Explore | Search every keyword and filter by version |
 | Keyword | Read tests in plain English, run them live, and see related issues |
 | Gaps | Pick something that may need a test |
 | Build a test | Fill in a form and get a checked test case and pull request text |
