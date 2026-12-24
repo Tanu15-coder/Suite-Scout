@@ -1,0 +1,170 @@
+{
+ "asOf": "2026-12-24",
+ "complete": false,
+ "issues": [
+  {
+   "number": 247,
+   "title": "Add output formatting tests",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 495,
+   "title": "Tests for format should make better use of vocabularies and optional/ is too overloaded with meaning",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1366,
+   "title": "test(maxLength): add boundary test case for maxLength = 0",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1361,
+   "title": "unevaluatedItems: no 2019-09 test that contains doesn't evaluate items",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1358,
+   "title": "uri-reference: illegal characters in a query or fragment are never tested",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1353,
+   "title": "Add node_modules/ to .gitignore",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1352,
+   "title": "Update unevaluated* test wording now that applicators no longer produce annotations",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1349,
+   "title": "test(pattern): missing invalid instance in \"pattern is not anchored\"",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1338,
+   "title": "Fix edge cases in validation/check_validation_suite.py (compatibility parsing, FORMAT_CHECKER mutation, and modal verb check)",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1337,
+   "title": "Deduplicate descriptions in annotations/tests/core.json and add basic sanity checks for annotations/",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1336,
+   "title": "Update compatibility schema/docs for 9999/yearly dialects and fix typos in validation/README.md",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1335,
+   "title": "Fix off-by-one line numbers and potential ValueError in validation/annotate-specification-links",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1332,
+   "title": "fix duplicate identifiers across tests",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1324,
+   "title": "Reject duplicate JSON object keys in annotation fixtures",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1319,
+   "title": "Sanity checker accepts specification entries that crash annotation generation",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1294,
+   "title": "\"unify\" file format is incompatible with legacy format",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1278,
+   "title": "Request: release tag for the current validation/tests layout",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1257,
+   "title": "Document which ECMA-262 and Unicode versions regex tests may rely on",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1132,
+   "title": "idn-*: which IDNA profile should the tests target, per dialect directory?",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 1013,
+   "title": "tests regarding RFC 3987 incomplete",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 898,
+   "title": "Regular expression pattern specification and testing clarifications",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 894,
+   "title": "Root level $ref and $id in Draft 7",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 838,
+   "title": "Add test to ensure dotted-decimal IPv4 addresses are rejected by format: hostname",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 834,
+   "title": "Testing interaction of default with required",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 805,
+   "title": "Managing tests through the feature life cycle",
+   "labels": [],
+   "pull": false
+  },
+  {
+   "number": 698,
+   "title": "Add an `id` property to all test cases",
+   "labels": [
+    "good first issue"
+   ],
+   "pull": false
+  },
+  {
+   "number": 657,
+   "title": "Revamped output testing",
+   "labels": [],
+   "pull": false
+  }
+ ]
+}
