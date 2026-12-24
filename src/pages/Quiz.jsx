@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { describe, help } from "../lib/explain.js";
 import { useSaved } from "../lib/store.js";
 import { versionLabel } from "../lib/versions.js";
+import Confetti from "../components/Confetti.jsx";
+import Robot from "../components/Robot.jsx";
 import { Answer, VersionFilter } from "../components/ui.jsx";
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -72,7 +74,9 @@ export default function Quiz({ data, version, setVersion }) {
             <div className="actions"><button className="big" onClick={() => answer(true)}>Valid</button><button className="big" onClick={() => answer(false)}>Invalid</button></div>
           ) : (
             <div className="reveal" aria-live="polite">
-              <h2>{right ? "Correct" : "Not this time"}: it's <Answer valid={question.test.valid} /></h2>
+              {right && streak > 0 && streak % 5 === 0 && <Confetti />}
+              <Robot mood={right ? "happy" : "unsure"} />
+              <h2 className={right ? "pop" : "shake"}>{right ? "Correct" : "Not this time"}: it's <Answer valid={question.test.valid} /></h2>
               <p>The suite calls this test "{question.test.name}". {meaning}</p>
               {question.test.comment && <p>{question.test.comment}</p>}
               {tip && <p><strong>{question.topic.topic}:</strong> {tip[1]}</p>}

@@ -6,6 +6,12 @@
 <title>Suite Scout</title>
 <meta name="claude:search" content="Suite Scout, a guide and coverage explorer for the JSON Schema Test Suite. A beginner lesson, keyword search, live tests, a version filter, a finder for possible missing tests, a test builder, a review desk and a valid-or-invalid quiz. Pale violet and deep purple, with yellow marking the gaps.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+try {
+  const saved = localStorage.getItem("suite-scout:theme");
+  if (saved) document.documentElement.dataset.theme = saved;
+} catch {}
+</script>
 </head>
 <body>
 <div id="root"><p style="padding:24px;font-family:sans-serif">Loading the test suite…</p></div>

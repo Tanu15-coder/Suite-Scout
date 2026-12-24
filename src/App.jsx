@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSaved } from "./lib/store.js";
 import { REPO } from "./lib/issues.js";
+import ThemeToggle from "./components/ThemeToggle.jsx";
 import Home from "./pages/Home.jsx";
 import Start from "./pages/Start.jsx";
 import Explore from "./pages/Explore.jsx";
@@ -9,8 +10,9 @@ import Gaps from "./pages/Gaps.jsx";
 import Build from "./pages/Build.jsx";
 import Review from "./pages/Review.jsx";
 import Quiz from "./pages/Quiz.jsx";
+import Hunt from "./pages/Hunt.jsx";
 
-const PAGES = [["start", "Start here"], ["explore", "Explore"], ["gaps", "Gaps"], ["build", "Build a test"], ["review", "Review"], ["quiz", "Quiz"]];
+const PAGES = [["start", "Start here"], ["hunt", "Bug Hunt"], ["explore", "Explore"], ["gaps", "Gaps"], ["build", "Build a test"], ["review", "Review"], ["quiz", "Quiz"]];
 
 function useRoute() {
   const read = () => location.hash.slice(1) || "home";
@@ -63,10 +65,12 @@ export default function App() {
         <nav aria-label="Main">
           {PAGES.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
         </nav>
+        <ThemeToggle />
       </header>
       <main>
         {topic ? <Keyword key={topic.id} topic={topic} {...shared} />
           : route === "start" ? <Start />
+          : route === "hunt" ? <Hunt {...shared} />
           : route === "explore" ? <Explore {...shared} />
           : route === "gaps" ? <Gaps {...shared} />
           : route === "build" ? <Build {...shared} draft={draft} setDraft={setDraft} />

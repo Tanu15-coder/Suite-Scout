@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Robot from "../components/Robot.jsx";
 import Matrix from "../components/Matrix.jsx";
 import { Answer, testsIn } from "../components/ui.jsx";
 import { help } from "../lib/explain.js";
@@ -60,7 +61,11 @@ export default function Home({ data, gaps }) {
             <li key={page}><a href={`#${page}`}>{picture}<h3>{title}</h3><p>{text}</p><span>{action}</span></a></li>
           ))}
         </ul>
-        <p>Already know the rules? <a href="#quiz">Take the quiz</a>.</p>
+        <div className="invite">
+          <Robot />
+          <div><h3>Can you catch a bug?</h3><p>Six validators each hide one mistake. Send Scout with the right data to catch them.</p></div>
+          <div className="actions"><a className="button main" href="#hunt">Play Bug Hunt</a><a className="button" href="#quiz">Take the quiz</a></div>
+        </div>
       </section>
 
       <section className="band">

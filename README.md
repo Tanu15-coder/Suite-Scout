@@ -13,6 +13,7 @@ This is an independent project, not an official JSON Schema site.
 |---|---|
 | Home | See what the site does and where tests may be missing |
 | Start here | Learn rules, data, results and bugs with a school form |
+| Bug Hunt | Find data that fools six buggy validators, then see if the suite would catch them |
 | Explore | Search every keyword and filter by version |
 | Keyword | Read tests in plain English, run them live, and see related issues |
 | Gaps | Pick something that may need a test |

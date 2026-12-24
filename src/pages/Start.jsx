@@ -113,14 +113,15 @@ export default function Start() {
       <section className="band">
         <h2>What each page is for</h2>
         <ul className="rows">
-          {[["quiz", "Quiz", "Practise with real tests. Go here next."],
+          {[["hunt", "Bug Hunt", "Catch six hidden bugs. Go here next."],
+            ["quiz", "Quiz", "Practise with real tests."],
             ["explore", "Explore", "Look up any rule and try its tests."],
             ["gaps", "Gaps", "See where a test may be missing."],
             ["build", "Build a test", "Write the missing test and have it checked."],
             ["review", "Review", "Check a test that someone else wrote."]].map(([page, name, text]) => <li key={page}><a href={`#${page}`}><strong>{name}</strong><span className="grow">{text}</span></a></li>)}
         </ul>
         <p>Nothing you do here is sent to GitHub. You choose when to open a pull request.</p>
-        <a className="button main" href="#quiz">Try the quiz</a>
+        <a className="button main" href="#hunt">Play Bug Hunt</a>
       </section>
     </div>
   );
